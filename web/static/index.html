@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Persönliches Log für Filme und Spiele">
+  <title>reviewlog</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="page-head">
+    <h1>reviewlog</h1>
+    <button type="button" class="btn btn-primary" id="add-button">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Titel hinzufügen
+    </button>
+  </header>
+
+  <main>
+    <form class="toolbar" id="toolbar" role="search" aria-label="Sammlung filtern" hidden>
+      <div class="filter-box">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" id="filter-text" aria-label="Nach Namen oder Jahr filtern" placeholder="Filtern" autocomplete="off">
+      </div>
+      <fieldset class="segment" id="filter-type">
+        <legend class="sr-only">Art</legend>
+        <label><input type="radio" name="filter-type" value="" checked><span>Alle</span></label>
+        <label><input type="radio" name="filter-type" value="film"><span>Filme</span></label>
+        <label><input type="radio" name="filter-type" value="game"><span>Spiele</span></label>
+      </fieldset>
+      <label class="sort">
+        <span>Sortieren</span>
+        <select id="sort" autocomplete="off">
+          <option value="newest">Neueste</option>
+          <option value="name">Name</option>
+          <option value="rating">Beste Bewertung</option>
+          <option value="year">Jahr</option>
+        </select>
+      </label>
+      <p class="count" id="count" role="status"></p>
+    </form>
+    <div id="list"></div>
+    <noscript><p class="state">reviewlog braucht JavaScript.</p></noscript>
+  </main>
+
+  <dialog id="detail" class="dialog-detail">
+    <div class="dialog-bar">
+      <button type="button" class="btn btn-icon" data-close aria-label="Schließen">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="detail-body"></div>
+    <div class="toasts" aria-live="polite"></div>
+  </dialog>
+
+  <dialog id="add" class="dialog-add" aria-labelledby="add-heading">
+    <div class="dialog-bar">
+      <h2 id="add-heading">Titel hinzufügen</h2>
+      <button type="button" class="btn btn-icon" data-close aria-label="Schließen">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="add-body"></div>
+    <div class="toasts" aria-live="polite"></div>
+  </dialog>
+
+  <dialog id="confirm" class="dialog-confirm" role="alertdialog" aria-labelledby="confirm-heading" aria-describedby="confirm-text">
+    <div class="dialog-body">
+      <h2 id="confirm-heading"></h2>
+      <p id="confirm-text"></p>
+      <div class="error" id="confirm-error" role="alert"></div>
+      <div class="form-actions">
+        <button type="button" class="btn" data-close id="confirm-cancel">Abbrechen</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok"></button>
+      </div>
+    </div>
+    <div class="toasts" aria-live="polite"></div>
+  </dialog>
+
+  <div class="toasts" id="page-toasts" aria-live="polite"></div>
+</body>
+</html>

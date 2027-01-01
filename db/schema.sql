@@ -18,3 +18,10 @@ CREATE TABLE IF NOT EXISTS reviews (
 );
 
 CREATE INDEX IF NOT EXISTS idx_reviews_title_id ON reviews(title_id);
+
+CREATE TABLE IF NOT EXISTS covers (
+    title_id INTEGER PRIMARY KEY REFERENCES titles(id) ON DELETE CASCADE,
+    mime TEXT NOT NULL,
+    data BLOB NOT NULL,
+    version TEXT NOT NULL
+);
